@@ -125,8 +125,10 @@ nodes = deepcopy(set(metabolicNetwork.nodes()))
 
 unnecessaryMoleculesIDSet = set()
 for m in unnecessaryMolecules:
+    print(m)
     if m in vertexIDs:
         unnecessaryMoleculesIDSet.add(vertexIDs[m])
+
 parameters["unnecessaryMolecules"] = unnecessaryMolecules
 parameters["unnecessaryMoleculesIDs"] = unnecessaryMoleculesIDSet
 
@@ -143,13 +145,19 @@ parameters["vertexIDs"] = vertexIDs
 for i in tqdm(range(len(wCCList)), desc="Weakly connected components"):    
     cSet = wCCList[i]    
     if len(cSet)>1:        
-        connectedComponent = nx.subgraph(metabolicNetwork, cSet).copy()
+        connectedComponent = nx.subgraph(metabolicNetwork, cSet).copy()        
         for scSet in nx.strongly_connected_components(connectedComponent):                      # Only analyze strongly connected components            
             stronglyConnectedComponent = nx.subgraph(connectedComponent, scSet).copy()
-            X, Y = nx.bipartite.sets(stronglyConnectedComponent)            
+            X, Y = nx.bipartite.sets(stronglyConnectedComponent)
+            print(stronglyConnectedComponent)
+            input()
+            print(X)
+            print(Y)
+            input()
             if len(X)>0:
                 parameters["reactions"], parameters["metabolites"] = partitionNetworkHelper.getReactionsAndMetabolites(X,Y, metabolicNetwork)
                 reactionNetwork = partitionNetworkHelper.createReactionNetwork(stronglyConnectedComponent, parameters["reactions"], inhibitors)
+                print(reactionNetwork)
                 if len(reactionNetwork)<cutOff:                    
                     continue
                 # Define new variables that are necessary

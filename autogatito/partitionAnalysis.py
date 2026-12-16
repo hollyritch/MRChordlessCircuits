@@ -227,8 +227,6 @@ def analyzeCycles(G:nx.DiGraph, analyzeDict:dict, overlapDict:dict, childrensDic
     newGraphIdentifier = "G_" + str(len(cycleDict.keys()))
     cycleDict[newGraphIdentifier] = G
     thousands = 1
-    with open(cycleDataPath+ species +"/allCycles"+ str(treeCounter) +".txt", "a") as cycleFile:
-        cycleFile.write(">>>" + newGraphIdentifier + "\n")
     if analyzeDict[G] == True:                                                                          # So, if you have to analyze the network
         if G in leaves:                                                                                 # Determine if it is a leaf
             if len(E)>0:
